@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="A Black Friday and Cyber Monday deal finder with real prices checked on 27 Nov 2026. Search and filter 42 deals by category, store and discount, with an honest verdict on each one.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Black Friday &middot; Cyber Monday &middot; 27&ndash;30 Nov 2026</p>
+    <h1>Bargain Beacon</h1>
+    <p class="tagline">Real Black Friday deals, checked today — with an honest verdict on whether each one is actually a bargain.</p>
+    <p class="stats"><strong id="total-deals">42</strong> deals &middot; <strong id="total-stores">5</strong> stores &middot; every price read on 27 Nov 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Find a deal">
+    <div class="control-row">
+      <label class="search-label" for="search">Search deals</label>
+      <input id="search" type="search" placeholder="Try &ldquo;airpods&rdquo;, &ldquo;tv&rdquo;, &ldquo;lego&rdquo;&hellip;" autocomplete="off">
+    </div>
+    <div class="control-row filters">
+      <label>Category
+        <select id="category">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+      <label>Store
+        <select id="store">
+          <option value="all">All stores</option>
+        </select>
+      </label>
+      <label>Discount
+        <select id="discount">
+          <option value="all">Any discount</option>
+          <option value="50">50% off or more</option>
+          <option value="25">25&ndash;49% off</option>
+          <option value="10">10&ndash;24% off</option>
+          <option value="under10">Under 10% off</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="verdict">Best deals first</option>
+          <option value="percent">Biggest % off</option>
+          <option value="saved">Most dollars saved</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+        </select>
+      </label>
+      <label class="check-label"><input id="lows-only" type="checkbox"> New lows only</label>
+      <button id="reset-filters" type="button">Reset</button>
+    </div>
+    <p id="result-count" class="count" aria-live="polite"></p>
+  </section>
+
+  <section id="deal-grid" class="grid" aria-label="Deals"></section>
+
+  <div id="compare-slot"></div>
+
+  <section class="method">
+    <h2>How the prices were checked</h2>
+    <p id="checked-note"></p>
+    <p>Each card names the deal source that showed the price. The discount on every card is computed from the two prices shown, so the math always adds up. The verdict is honest on purpose: a 7% cut is labelled a routine sale, not a doorbuster. Store links open the store&rsquo;s own search for that exact product, so you can see the live price before you buy.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Bargain Beacon is an independent deal finder built for Black Friday 2026. It is not affiliated with Amazon, Best Buy, Walmart, Target, B&amp;H Photo, or any brand named on this page. Prices were checked on 27 Nov 2026 and can change at any time.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

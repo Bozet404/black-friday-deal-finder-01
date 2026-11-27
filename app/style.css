@@ -1,0 +1,240 @@
+/* Bargain Beacon styles: warm paper background, deep navy header,
+   amber deal accent. System fonts only — nothing loads over the
+   network, so the page works offline from its own files. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #faf6ef;
+  color: #1c2433;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.masthead {
+  background: #14213d;
+  color: #fff;
+  padding: 34px 0 28px;
+  border-bottom: 5px solid #f77f00;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  color: #fcbf49;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.masthead h1 { margin: 0 0 8px; font-size: 44px; line-height: 1.05; }
+.tagline { margin: 0 0 10px; font-size: 18px; color: #dbe4f0; max-width: 640px; }
+.stats { margin: 0; font-size: 14px; color: #aebdd4; }
+.stats strong { color: #fcbf49; }
+
+.controls {
+  background: #fff;
+  border: 1px solid #e5dccb;
+  border-radius: 12px;
+  padding: 16px 18px 12px;
+  margin: 22px 0 8px;
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.07);
+}
+
+.control-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.control-row + .control-row { margin-top: 12px; }
+
+.search-label {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+#search {
+  flex: 1 1 100%;
+  font-size: 17px;
+  padding: 12px 14px;
+  border: 2px solid #14213d;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.filters label { font-size: 13px; font-weight: 700; color: #4a5468; }
+.filters select {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  padding: 8px 10px;
+  border: 1.5px solid #c9c2b2;
+  border-radius: 8px;
+  background: #fff;
+  max-width: 220px;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c2433;
+}
+.check-label input { width: 18px; height: 18px; accent-color: #e85d04; }
+
+#reset-filters {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border: 1.5px solid #14213d;
+  border-radius: 8px;
+  background: #fff;
+  color: #14213d;
+  cursor: pointer;
+}
+#reset-filters:hover { background: #14213d; color: #fff; }
+
+.count { margin: 12px 2px 0; font-size: 14px; color: #5a6478; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 18px 0 8px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5dccb;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.06);
+}
+
+.card-top { display: flex; gap: 12px; align-items: flex-start; }
+.tile {
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #14213d;
+  color: #fcbf49;
+  font-size: 19px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-name { margin: 0; font-size: 16.5px; line-height: 1.3; }
+.card-meta { margin: 4px 0 0; font-size: 13px; color: #5a6478; }
+.store { font-weight: 800; color: #14213d; }
+.store-amazon { color: #b45309; }
+.store-best-buy { color: #1d4ed8; }
+.store-walmart { color: #047857; }
+.store-target { color: #b91c1c; }
+.store-b-h-photo { color: #6d28d9; }
+
+.prices { margin: 14px 0 2px; }
+.sale { font-size: 27px; font-weight: 800; color: #14213d; }
+.was { font-size: 15px; color: #8a93a5; text-decoration: line-through; margin-left: 6px; }
+.off {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  background: #e85d04;
+  border-radius: 6px;
+  padding: 2px 7px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.saved { margin: 0; font-size: 14px; font-weight: 700; color: #047857; }
+
+.verdict {
+  margin: 12px 0 4px;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+.verdict-new-low { background: #166534; color: #fff; }
+.verdict-strong { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+.verdict-good { background: #dbeafe; color: #1e40af; }
+.verdict-modest { background: #f1f5f9; color: #475569; }
+.verdict-routine { background: #f1f5f9; color: #64748b; }
+
+.evidence { margin: 0 0 10px; font-size: 14px; color: #3d4759; }
+.checked { margin: 0 0 12px; font-size: 12.5px; color: #7a8499; line-height: 1.5; }
+
+.deal-link {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  background: #14213d;
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+.deal-link:hover { background: #e85d04; }
+
+.empty {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1px dashed #c9c2b2;
+  border-radius: 12px;
+  padding: 28px;
+  font-size: 16px;
+  color: #5a6478;
+}
+
+.compare { margin: 34px 0 8px; }
+.compare h2 { font-size: 24px; margin: 0 0 6px; color: #14213d; }
+.compare p { margin: 0 0 14px; color: #4a5468; max-width: 720px; }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e5dccb; border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; }
+th, td { padding: 11px 14px; text-align: left; font-size: 15px; border-bottom: 1px solid #eee6d6; }
+thead th { background: #14213d; color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+tbody tr:last-child td { border-bottom: 0; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-name { font-weight: 700; }
+.best {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: #166534;
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin-left: 4px;
+}
+.compare a { color: #1d4ed8; font-weight: 700; }
+
+.method { margin: 34px 0 10px; }
+.method h2 { font-size: 22px; margin: 0 0 8px; color: #14213d; }
+.method p { color: #3d4759; max-width: 760px; }
+
+footer { padding: 22px 20px 40px; color: #7a8499; font-size: 13px; }
+footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .masthead h1 { font-size: 34px; }
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 30px; }
+  .tagline { font-size: 16px; }
+  .filters label { flex: 1 1 44%; }
+  .filters select { width: 100%; max-width: none; }
+  #search { font-size: 16px; }
+}
